@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FlixID",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Identify music playing in any browser tab using FlixerDB audio fingerprints.",
   "icons": {
     "16": "icons/icon16.png",

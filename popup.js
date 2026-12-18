@@ -299,7 +299,7 @@ async function captureTabWav(seconds, signal) {
     merged.set(c, pos)
     pos += c.length
   }
-  return encodeWav(downsampleToMono11k(merged, sampleRate), TARGET_SAMPLE_RATE)
+  return encodeWav(merged, sampleRate)
 }
 
 function setListeningUI(active) {
