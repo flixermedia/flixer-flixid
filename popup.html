@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlixID</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <span>Flix<strong>ID</strong></span>
+        </div>
+        <button id="signOutBtn" class="link-btn hidden" type="button">Sign out</button>
+      </header>
+
+      <section id="loginView" class="card hidden">
+        <h1>Sign in required</h1>
+        <p class="muted">Sign in on FlixerDB to identify songs playing in your browser tabs.</p>
+        <button id="signInBtn" class="btn btn-primary" type="button">Sign in with FlixerDB ↗</button>
+        <p class="hint">Already signed in? Open <a href="https://db.flixer.dev" target="_blank" rel="noopener">db.flixer.dev</a> once so FlixID can sync your session.</p>
+      </section>
+
+      <section id="mainView" class="hidden">
+        <div class="user-bar">
+          <span class="muted">Signed in as</span>
+          <strong id="userName"></strong>
+        </div>
+
+        <button id="listenBtn" class="listen-btn" type="button">
+          <span class="pulse-ring"></span>
+          <span id="listenLabel">Identify Tab Audio</span>
+        </button>
+
+        <p id="statusText" class="status muted"></p>
+
+        <div id="resultCard" class="card result-card hidden">
+          <img id="trackArt" class="track-art hidden" alt="Track artwork" />
+          <div class="track-meta">
+            <h2 id="trackTitle"></h2>
+            <p id="trackSub" class="muted"></p>
+            <div class="badges">
+              <span id="confidenceBadge" class="badge"></span>
+              <span id="offsetBadge" class="badge"></span>
+            </div>
+            <div class="actions">
+              <a id="flixerDbLink" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Open in FlixerDB →</a>
+              <a id="ytLink" class="btn btn-ghost btn-sm hidden" target="_blank" rel="noopener">YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

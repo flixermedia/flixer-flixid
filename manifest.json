@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "FlixID",
+  "version": "1.0.0",
+  "description": "Identify music playing in any browser tab using FlixerDB audio fingerprints.",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://cloud.flixer.dev/*",
+    "https://db.flixer.dev/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://db.flixer.dev/*"],
+      "js": ["content-auth.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FlixID — Identify Tab Audio"
+  }
+}
