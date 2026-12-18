@@ -243,13 +243,13 @@ async function captureTabWav(seconds, signal) {
   analyser.fftSize = 128
   source.connect(analyser)
 
-  const processor = audioCtx.createScriptProcessor(4096, 1, 1)
+  await audioCtx.audioWorklet.addModule(chrome.runtime.getURL('capture-processor.js'))
+  const workletNode = new AudioWorkletNode(audioCtx, 'flixid-capture')
   const chunks = []
-  processor.onaudioprocess = (e) => {
-    chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))
+  workletNode.port.onmessage = (e) => {
+    if (e.data) chunks.push(e.data)
   }
-  source.connect(processor)
-  processor.connect(audioCtx.destination)
+  source.connect(workletNode)
 
   const ctx2d = visualizer.getContext('2d')
   const startMs = Date.now()
@@ -257,7 +257,8 @@ async function captureTabWav(seconds, signal) {
 
   const cleanup = async () => {
     cancelAnimationFrame(rafId)
-    processor.disconnect()
+    workletNode.port.onmessage = null
+    workletNode.disconnect()
     source.disconnect()
     stream.getTracks().forEach((t) => t.stop())
     const sr = audioCtx.sampleRate
