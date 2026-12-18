@@ -367,7 +367,8 @@ listenBtn.addEventListener('click', async () => {
     const artist = tr.extra?.artist || tr.parent?.extra?.artist || ''
     const album = tr.extra?.album || tr.parent?.title || ''
     const subText = [artist, album].filter(Boolean).join(' · ')
-    const imgUrl = tr.images?.[0]?.url || ''
+    const rawImgUrl = tr.images?.[0]?.url || tr.parent?.images?.[0]?.url || ''
+    const imgUrl = rawImgUrl.startsWith('/') ? `${API_BASE}${rawImgUrl}` : rawImgUrl
     const pageUrl = `${DB_SITE}/title/${encodeURIComponent(tr.slug || tr.shortId || tr.id)}`
 
     currentMatchUrl = pageUrl
